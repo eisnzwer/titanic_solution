@@ -24,22 +24,24 @@ config = {
     },
 
     'preprocessing': {
-        'numerical_imputation': 'median',
-        'categorical_imputation': 'most_frequent',
-        'encoding': 'onehot',
-        'scaling': False,
+        'numerical_imputation': 'median',  # 'median', 'mean', 'most_frequent', 'constant'
+        'categorical_imputation': 'most_frequent',  # 'most_frequent', 'constant'
+        'encoding': 'onehot',  # 'onehot', 'ordinal'
+        'scaling': False,  # True, False
     },
 
     'split': {
-        'n_splits': 5,
-        'shuffle': True,
+        'n_splits': 5,  # 2, 3, 4, ...
+        'shuffle': True,  # True, False
         'random_state': '${general.seed}',
     },
 
     'optuna': {
-        'n_trials': 25,
+        'n_trials': 25,  # 1, 2, 3, ...
     },
 
+    # 'CatBoostClassifier', 'RandomForestClassifier', 'LogisticRegression',
+    # 'KNeighborsClassifier', 'DecisionTreeClassifier', 'LightGBMClassifier', 'XGBoostClassifier'
     'ensemble_models': [
         'CatBoostClassifier',
         'RandomForestClassifier',
@@ -50,7 +52,7 @@ config = {
         'LogisticRegression': {
             'alias': 'logreg',
             'fixed_params': {
-                'max_iter': 2000,
+                'max_iter': 2000,  # 1, 2, 3, ...
                 'random_state': '${general.seed}',
             },
         },
@@ -71,7 +73,7 @@ config = {
             'alias': 'rf',
             'fixed_params': {
                 'random_state': '${general.seed}',
-                'n_jobs': -1,
+                'n_jobs': -1,  # -1, 1, 2, ...
             },
         },
 
@@ -79,8 +81,8 @@ config = {
             'alias': 'catboost',
             'fixed_params': {
                 'random_seed': '${general.seed}',
-                'verbose': 0,
-                'allow_writing_files': False,
+                'verbose': 0,  # 0, 1, 2, ...
+                'allow_writing_files': False,  # True, False
             },
         },
 
@@ -88,8 +90,8 @@ config = {
             'alias': 'lightgbm',
             'fixed_params': {
                 'random_state': '${general.seed}',
-                'n_jobs': -1,
-                'verbosity': -1,
+                'n_jobs': -1,  # -1, 1, 2, ...
+                'verbosity': -1,  # -1, 0, 1, 2
             },
         },
 
@@ -97,17 +99,17 @@ config = {
             'alias': 'xgboost',
             'fixed_params': {
                 'objective': 'binary:logistic',
-                'eval_metric': 'logloss',
+                'eval_metric': 'logloss',  # 'logloss', 'error', 'auc', 'aucpr'
                 'random_state': '${general.seed}',
-                'n_jobs': -1,
-                'verbosity': 0,
+                'n_jobs': -1,  # -1, 1, 2, ...
+                'verbosity': 0,  # 0, 1, 2, 3
             },
         },
 
         'MLP': {
             'alias': 'mlp',
             'module': 'mlp',
-            'scaling': True,
+            'scaling': True,  # True, False
         },
 
         'Averaging': {'alias': 'avg', 'module': 'ensembles'},
@@ -117,12 +119,12 @@ config = {
     },
 
     'metric': {
-        'name': 'accuracy',
+        'name': 'accuracy',  # 'accuracy', 'balanced_accuracy', 'precision', 'recall', 'f1'
     },
 
     'logging': {
-        'prints': True,
-        'fold_scores': True,
+        'prints': True,  # True, False
+        'fold_scores': True,  # True, False
     },
 }
 
